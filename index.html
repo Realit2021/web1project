@@ -1,0 +1,363 @@
+ 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КиберУрал: Тайная база юных хакеров</title>
+<style>
+/* ГЛОБАЛЬНЫЕ СТИЛИ */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+    body {
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        color: #fff;
+        line-height: 1.6;
+    }
+    
+    /* МЕНЮ */
+    .menu {
+        background: #1a1a2e;
+        padding: 20px;
+        text-align: right;
+        border-bottom: 2px solid #4cc9f0;
+    }
+    
+    .menu a {
+        color: #4cc9f0;
+        text-decoration: none;
+        font-size: 20px;
+        text-transform: uppercase;
+        margin-right: 100px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s;
+    }
+    
+    .menu a:hover {
+        color: #f72585;
+        border-bottom: 3px solid #f72585;
+    }
+    
+    /* ГЛАВНЫЙ ЭКРАН */
+    .header {
+        height: 100vh;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230f0c29"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%234cc9f0" stroke-width="0.5" opacity="0.2"/></svg>') repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .header h1 {
+        font-size: 60px;
+        font-weight: 300;
+        width: 50%;
+        margin: 0 auto 20px;
+        text-shadow: 0 0 10px #4cc9f0;
+    }
+    
+    .header h2 {
+        font-size: 40px;
+        font-weight: 300;
+        width: 50%;
+        margin: 0 auto 50px;
+    }
+    
+    .header p {
+        font-size: 24px;
+        width: 50%;
+        margin: 0 auto 40px;
+    }
+    
+    .btn {
+        padding: 10px 30px;
+        font-size: 18px;
+        border-radius: 10px;
+        width: 350px;
+        text-align: center;
+        margin: 0 auto;
+        background: #f72585;
+        color: white;
+        text-decoration: none;
+        display: block;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 0 15px rgba(247, 37, 133, 0.5);
+    }
+    
+    .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba(247, 37, 133, 0.8);
+    }
+    
+    /* СЕКЦИЯ МИССИЙ */
+    .section1 {
+        background: #161625;
+        padding: 250px 0;
+        text-align: center;
+    }
+    
+    .section1 h2 {
+        font-size: 40px;
+        margin-bottom: 30px;
+    }
+    
+    .section1 p {
+        font-size: 20px;
+        max-width: 700px;
+        margin: 0 auto 40px;
+    }
+    
+    .mission-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 30px;
+        max-width: 800px;
+        margin: 0 auto;
+        border: 1px solid #4cc9f0;
+    }
+    
+    /* СЕКЦИЯ ПРЕИМУЩЕСТВ */
+    .section2 {
+        padding: 100px 0;
+        text-align: center;
+    }
+    
+    .section2 h2 {
+        font-size: 40px;
+        margin-bottom: 50px;
+    }
+    
+    .advantages {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .advantage {
+        width: 250px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        transition: all 0.3s;
+    }
+    
+    .advantage:hover {
+        transform: translateY(-10px);
+        background: rgba(76, 201, 240, 0.15);
+    }
+    
+    .advantage h3 {
+        font-size: 24px;
+        margin: 15px 0;
+        color: #4cc9f0;
+    }
+    
+    /* СЕКЦИЯ ТЕХНОЛОГИЙ */
+    .section3 {
+        background: #161625;
+        padding: 100px 0;
+        text-align: center;
+    }
+    
+    .section3 h2 {
+        font-size: 40px;
+        margin-bottom: 50px;
+    }
+    
+    .tech-grid {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .tech-card {
+        width: 250px;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        border: 1px solid #4cc9f0;
+    }
+    
+    .tech-card h3 {
+        font-size: 28px;
+        margin: 20px 0;
+        color: #f72585;
+    }
+    
+    /* ПРИЗЫВ К ДЕЙСТВИЮ */
+    .cta {
+        padding: 150px 0;
+        text-align: center;
+        background: linear-gradient(to bottom, #1a1a2e, #0f0c29);
+    }
+    
+    .cta h2 {
+        font-size: 40px;
+        margin-bottom: 30px;
+    }
+    
+    .cta p {
+        font-size: 24px;
+        max-width: 700px;
+        margin: 0 auto 40px;
+    }
+    
+    /* ФУТЕР */
+    .footer {
+        background: #1a1a2e;
+        padding: 40px 0;
+        text-align: center;
+        border-top: 2px solid #4cc9f0;
+    }
+    
+    .footer p {
+        margin: 20px 0;
+    }
+    
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 20px 0;
+    }
+    
+    .footer-links a {
+        color: #4cc9f0;
+        text-decoration: none;
+        font-size: 20px;
+    }
+    
+    /* АДАПТИВНОСТЬ */
+    @media (max-width: 768px) {
+        .header h1, .header h2 {
+            font-size: 40px;
+            width: 80%;
+        }
+        
+        .header p {
+            font-size: 18px;
+        }
+        
+        .btn {
+            width: 80%;
+        }
+        
+        .advantages, .tech-grid {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .advantage, .tech-card {
+            width: 100%;
+            max-width: 400px;
+        }
+    }
+</style>
+</head>
+<body>
+<!-- МЕНЮ -->
+<nav class="menu">
+<a href="#missions">Миссии</a>
+<a href="#advantages">Преимущества</a>
+<a href="#tech">Технологии</a>
+<a href="#contact">Контакты</a>
+<a href="#about">О нас</a>
+</nav>
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<section class="header">
+    <h1>КиберУрал: Тайная база юных хакеров</h1>
+    <h2>Захвати контроль над цифровым миром Урала</h2>
+    <p>Ты - новый агент команды "Урал-1". Твоя миссия: защитить цифровые системы Екатеринбурга от кибер-злодеев. Время не ждёт!</p>
+    <a href="#missions" class="btn">Принять миссию</a>
+</section>
+
+<!-- СЕКЦИЯ МИССИЙ -->
+<section class="section1" id="missions">
+    <h2>Наши миссии</h2>
+    <p>Каждый день в цифровом мире Урала происходят новые вызовы. Твоя команда готова к любым задачам!</p>
+    <div class="mission-card">
+        <h3>Миссия "Светофор"</h3>
+        <p>Восстанови систему светофоров на площади 1905 года, которую взломали хакеры. Используй HTML для восстановления сигналов.</p>
+        
+        <h3>Миссия "Робот-сторож"</h3>
+        <p>Запрограммируй робота-сторожа для завода ВИЗ. С помощью CSS создай анимацию движения и защиту от вторжения.</p>
+        
+        <h3>Миссия "Уральский вирус"</h3>
+        <p>Останови цифровой вирус, который атакует системы Екатеринбургского зоопарка. Используй JavaScript для создания антивируса.</p>
+    </div>
+</section>
+
+<!-- СЕКЦИЯ ПРЕИМУЩЕСТВ -->
+<section class="section2" id="advantages">
+    <h2>Почему мы лучшие?</h2>
+    <div class="advantages">
+        <div class="advantage">
+            <h3>Реальные задачи</h3>
+            <p>Решай настоящие проблемы Урала, а не абстрактные задачи. Твои навыки будут востребованы в реальном мире!</p>
+        </div>
+        <div class="advantage">
+            <h3>Командная работа</h3>
+            <p>Ты не один! Вместе с командой "Урал-1" ты будешь решать задачи, как настоящий кибер-спецназ.</p>
+        </div>
+        <div class="advantage">
+            <h3>Технологии будущего</h3>
+            <p>Освой HTML, CSS и JavaScript - основу цифрового мира. Твои навыки будут работать даже на Марсе!</p>
+        </div>
+    </div>
+</section>
+
+<!-- СЕКЦИЯ ТЕХНОЛОГИЙ -->
+<section class="section3" id="tech">
+    <h2>Наши технологии</h2>
+    <div class="tech-grid">
+        <div class="tech-card">
+            <h3>HTML</h3>
+            <p>Строим каркас цифровых систем. Как строители создают фундамент зданий, мы создаем структуру сайтов.</p>
+        </div>
+        <div class="tech-card">
+            <h3>CSS</h3>
+            <p>Дизайн и анимация. Стилизуем интерфейсы так, чтобы они были не только красивыми, но и функциональными.</p>
+        </div>
+        <div class="tech-card">
+            <h3>JavaScript</h3>
+            <p>Жизнь в цифровом мире. Добавляем интерактивность и логику, как если бы мы оживляли роботов!</p>
+        </div>
+    </div>
+</section>
+
+<!-- ПРИЗЫВ К ДЕЙСТВИЮ -->
+<section class="cta" id="contact">
+    <h2>Готов к миссии?</h2>
+    <p>Присоединяйся к команде "Урал-1" и стань защитником цифрового мира Екатеринбурга!</p>
+    <a href="#about" class="btn">Стать агентом</a>
+</section>
+
+<!-- ФУТЕР -->
+<footer class="footer" id="about">
+    <p>КиберУрал - секретная база юных хакеров для защиты цифрового мира Урала</p>
+    <div class="footer-links">
+        <a href="#">Телеграм</a>
+        <a href="#">ВКонтакте</a>
+        <a href="#">GitHub</a>
+    </div>
+    <p>Сайт создан Басей</p>
+</footer>
+</body>
+</html>
